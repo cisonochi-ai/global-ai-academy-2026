@@ -49,6 +49,7 @@ export default function App() {
           <Route path="courses" element={<Courses />} />
           <Route path="courses/:slug" element={<Course />} />
           <Route path="lessons/:id" element={<Lesson />} />
+          <Route path="courses/:slug/lessons/:id" element={<Lesson />} />
           <Route
             path="courses/:slug/exam"
             element={
