@@ -474,7 +474,7 @@ export default function Admin() {
                     >
                       <span className="block truncate">{course.title}</span>
                       <span className="text-[10px] text-slate-400">
-                        {course.lessons} {t('course.lessons')} · {course.isPublished ? t('admin.published') : t('admin.draft')}
+                        {t('course.lessons', { count: course.lessons })} · {course.isPublished ? t('admin.published') : t('admin.draft')}
                       </span>
                     </button>
                   </li>
