@@ -250,9 +250,18 @@ function schedulePersist() {
 
 /** Run a statement. Returns { changes, lastInsertRowid }. */
 export function run(sql, params = []) {
+  // sql.js refuses `undefined`; SQL NULL is the correct equivalent.
+  const safeParams = params.map((value) => {
+    if (value === undefined) {
+      console.warn('[db] undefined parameter coerced to NULL for:', sql.slice(0, 70).replace(/\s+/g, ' '))
+      return null
+    }
+    if (typeof value === 'boolean') return value ? 1 : 0
+    return value
+  })
   const stmt = db.prepare(sql)
   try {
-    stmt.bind(params)
+    stmt.bind(safeParams)
     stmt.step()
   } finally {
     stmt.free()
