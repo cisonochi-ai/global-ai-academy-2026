@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/store.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, SectionHeading, formatDate, levelTone, tierTone, useApi, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, PhotoTile, Reveal, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 const LAB_TEASERS = [
   { icon: 'shield', title: 'Cybersecurity Lab', text: 'Password audits, phishing triage, incident response and SQL investigation — all simulated and defensive.' },
@@ -18,6 +20,7 @@ export default function Home() {
   const departments = useApi('/public/departments')
   const courses = useApi('/public/courses?limit=6')
   const announcements = useApi('/public/announcements')
+  const gatherings = useApi('/community/events?scope=upcoming')
   useDocumentTitle(t('home.title'))
 
   const submit = (event) => {
@@ -28,28 +31,35 @@ export default function Home() {
   const departmentList = departments.data?.departments ?? []
   const courseList = courses.data?.courses ?? []
   const noticeList = announcements.data?.announcements ?? []
+  const gatheringList = (gatherings.data?.events ?? []).slice(0, 3)
 
   return (
     <div className="pb-20">
       {/* ---------------------------------------------------------------- hero */}
       <section className="relative overflow-hidden bg-ink-950 text-white">
-        <div
-          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full opacity-40 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #14b88a 0%, transparent 65%)' }}
+        <SmartImage
+          src={img('learners', 1800)}
+          alt=""
+          className="absolute inset-0 h-full w-full"
+          imgClassName="h-full w-full object-cover object-center opacity-40"
+          loading="eager"
+          seed={4}
         />
-        <div
-          className="pointer-events-none absolute -bottom-52 -left-24 h-[28rem] w-[28rem] rounded-full opacity-30 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #22a8e0 0%, transparent 65%)' }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-br from-ink-950 via-ink-950/90 to-ink-900/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(124,58,237,0.45),transparent_55%),radial-gradient(circle_at_12%_82%,rgba(20,184,138,0.35),transparent_55%)]" />
+        <Aurora variant="mixed" className="opacity-60" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ivory-100 to-transparent" />
         <div className="container-page relative grid gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-200">
               <Icon name="globe" className="h-4 w-4" />
               {t('home.badge')}
             </span>
-            <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
               {settings.platformName}
-              <span className="mt-2 block text-brand-300">{settings.platformSubtitle}</span>
+              <span className="mt-2 block bg-gradient-to-r from-brand-300 via-gold-200 to-accent-200 bg-clip-text text-transparent">
+                {settings.platformSubtitle}
+              </span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300">{t('home.lead')}</p>
 
@@ -255,6 +265,98 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------- human & community band */}
+      <section className="container-page mt-16">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+          <Reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-700">{t('home.humanEyebrow')}</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
+              {t('home.humanTitle')}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">{t('home.humanLead')}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {['home.aiFeature1', 'home.aiFeature2', 'home.aiFeature3'].map((key) => (
+                <span
+                  key={key}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent-100 bg-white/70 px-3 py-1.5 text-xs font-semibold text-ink-700"
+                >
+                  <Icon name="check" className="h-3.5 w-3.5 text-brand-600" />
+                  {t(key)}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={80} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[
+              { name: 'students', alt: 'Students learning together', className: 'col-span-2 h-44 sm:h-52' },
+              { name: 'mentor', alt: 'An instructor mentoring a learner', className: 'h-44 sm:h-52' },
+              { name: 'classroom', alt: 'An academy classroom', className: 'h-32' },
+              { name: 'celebration', alt: 'Learners celebrating an achievement', className: 'h-32' },
+              { name: 'aiChip', alt: 'Artificial intelligence hardware', className: 'h-32' }
+            ].map((tile, index) => (
+              <PhotoTile
+                key={tile.name}
+                name={tile.name}
+                alt={tile.alt}
+                seed={index + 6}
+                className={`${tile.className} rounded-2xl shadow-lg shadow-ink-900/10`}
+              />
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- gatherings band */}
+      {gatheringList.length > 0 && (
+        <section className="container-page mt-16">
+          <SectionHeading
+            eyebrow={t('home.communityEyebrow')}
+            title={t('home.communityTitle')}
+            action={
+              <Link to="/community" className="btn-outline">
+                {t('home.communityCta')}
+                <Icon name="arrow" className="h-4 w-4" />
+              </Link>
+            }
+          >
+            {t('home.communityLead')}
+          </SectionHeading>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {gatheringList.map((event, index) => (
+              <Reveal key={event.id} delay={index * 60}>
+                <Link
+                  to={`/community/${event.slug}`}
+                  className="card group flex h-full flex-col overflow-hidden p-0 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <PhotoTile
+                    name={index === 0 ? 'conference' : index === 1 ? 'workshop' : 'graduation'}
+                    alt={event.title}
+                    seed={index + 11}
+                    className="h-36 w-full"
+                  >
+                    <div className="flex h-full items-start p-4">
+                      <Badge tone="violet">{t(`community.kind.${event.kind}`)}</Badge>
+                    </div>
+                  </PhotoTile>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-base font-semibold leading-snug text-ink-900 group-hover:text-accent-700">
+                      {event.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-slate-600">{event.summary}</p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                      <Icon name="calendar" className="h-3.5 w-3.5" />
+                      {formatDate(event.startsAt)}
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* --------------------------------------------------------- announcements */}
       {noticeList.length > 0 && (

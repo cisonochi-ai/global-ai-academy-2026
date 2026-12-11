@@ -22,10 +22,10 @@ const KIND_ICONS = {
 const KIND_IMAGES = {
   conference: 'conference',
   workshop: 'collaboration',
-  seminar: 'teaching',
+  seminar: 'lecture',
   meetup: 'students',
   ceremony: 'graduation',
-  competition: 'coding',
+  competition: 'code',
   cultural: 'celebration',
   cooking: 'celebration'
 }

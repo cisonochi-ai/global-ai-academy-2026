@@ -3,21 +3,56 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/store.jsx'
 import { UI_LANGUAGES, useI18n } from '../lib/i18n.jsx'
 import { ErrorNote, Icon, Spinner, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 function AuthShell({ title, subtitle, children, footer }) {
+  const { settings } = useAuth()
   return (
-    <div className="container-page flex justify-center py-12">
-      <div className="w-full max-w-md">
-        <div className="card p-6 sm:p-8">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+    <div className="container-page py-10 lg:py-16">
+      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-white/70 bg-white/85 shadow-2xl shadow-ink-900/10 backdrop-blur-xl lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="relative hidden min-h-[34rem] lg:block">
+          <SmartImage
+            src={img('mentor', 1200)}
+            alt=""
+            className="absolute inset-0 h-full w-full"
+            imgClassName="h-full w-full object-cover"
+            loading="eager"
+            seed={9}
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-ink-950/92 via-ink-950/78 to-accent-900/65" />
+          <Aurora variant="mixed" className="opacity-70" />
+          <div className="relative flex h-full flex-col justify-between p-9 text-white">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
+                <Icon name="brain" className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-display text-lg font-semibold leading-tight">{settings.platformName}</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-white/65">{settings.platformSubtitle}</p>
+              </div>
+            </div>
+            <div>
+              <p className="font-display text-2xl leading-snug text-white/95">{t('home.humanTitle')}</p>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{t('home.humanLead')}</p>
+              <div className="mt-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
+                <Icon name="globe" className="h-3.5 w-3.5" />
+                {t('footer.builtWith')}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-6 sm:p-10">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
             <Icon name="lock" className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold">{title}</h1>
-          <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
+          <h1 className="mt-4 font-display text-2xl font-semibold text-ink-900">{title}</h1>
+          <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>
           <div className="mt-6">{children}</div>
         </div>
-        <div className="mt-4 text-center text-sm text-slate-600">{footer}</div>
       </div>
+      <div className="mt-5 text-center text-sm text-slate-600">{footer}</div>
     </div>
   )
 }
