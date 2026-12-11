@@ -4,6 +4,8 @@ import { api, patch, post } from '../lib/api.js'
 import { useAuth } from '../lib/store.jsx'
 import { UI_LANGUAGES, useI18n } from '../lib/i18n.jsx'
 import { Badge, ErrorNote, Field, Icon, Spinner, formatDate, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 const COUNTRIES = [
   'Italy', 'United Kingdom', 'United States', 'France', 'Spain', 'Portugal', 'Germany', 'Netherlands',
@@ -84,6 +86,30 @@ export default function Profile() {
           {t(`role.${user.role}`)}
         </Badge>
       </div>
+
+      <section className="relative mt-5 overflow-hidden rounded-3xl border border-white/50 bg-ink-950 px-6 py-7 text-white shadow-lg shadow-ink-900/10 sm:px-8">
+        <SmartImage
+          src={img('womenInTech', 1400)}
+          alt=""
+          className="absolute inset-0 h-full w-full"
+          imgClassName="h-full w-full object-cover opacity-30"
+          seed={18}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/88 to-accent-900/55" />
+        <Aurora variant="mixed" className="opacity-50" />
+        <div className="relative flex flex-wrap items-center gap-4">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-white/15 font-display text-xl font-semibold backdrop-blur">
+            {(user.fullName || 'G').trim().charAt(0).toUpperCase()}
+          </span>
+          <div>
+            <p className="font-display text-lg font-semibold text-white">{user.fullName}</p>
+            <p className="mt-0.5 text-xs text-white/70">
+              {[user.country, t(`role.${user.role}`)].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+          <p className="ml-auto max-w-xs text-xs leading-relaxed text-white/60">{t('profile.lead')}</p>
+        </div>
+      </section>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_320px]">
         <form onSubmit={save} className="card space-y-4 p-6">
