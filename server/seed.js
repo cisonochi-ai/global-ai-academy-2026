@@ -313,19 +313,23 @@ export async function seedDatabase({ force = false } = {}) {
 
       const questions = courseQuestions(course, dept, DEPARTMENTS)
       questions.forEach((question, questionIndex) => {
+        const missing = ['type', 'prompt', 'correct', 'points'].filter((field) => question[field] === undefined)
+        if (missing.length) {
+          throw new Error(`Question ${questionIndex + 1} of "${course.title}" is missing: ${missing.join(', ')}`)
+        }
         run(
           `INSERT INTO exam_questions (exam_id, position, type, prompt, options, correct, keywords, explanation, points)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
           [
             examId,
             questionIndex + 1,
-            question.type,
-            question.prompt,
+            question.type ?? 'mcq',
+            question.prompt ?? '',
             question.options ? JSON.stringify(question.options) : null,
-            question.correct,
+            question.correct ?? null,
             question.keywords ? JSON.stringify(question.keywords) : null,
-            question.explanation || null,
-            question.points
+            question.explanation ?? null,
+            question.points ?? 1
           ]
         )
         questionCount += 1
