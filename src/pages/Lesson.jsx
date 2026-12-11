@@ -6,7 +6,12 @@ import { useAuth } from '../lib/store.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, RichText, Spinner, useApi, useDocumentTitle } from '../components/ui.jsx'
 
 export default function Lesson() {
-  const { slug, lessonId } = useParams()
+  // Both routes declare the lesson as :id (courses/:slug/lessons/:id and
+  // lessons/:id); read whichever param name is present so the page never
+  // requests /api/lessons/undefined.
+  const params = useParams()
+  const slug = params.slug
+  const lessonId = params.lessonId ?? params.id
   const { t } = useI18n()
   const { user } = useAuth()
   const navigate = useNavigate()
