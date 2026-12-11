@@ -103,7 +103,8 @@ function buildLesson(course, dept, topic, index, total) {
 
 /** Normalises authored questions so a variety of bank shapes all work. */
 function normaliseQuestion(raw, fallbackPoints = 1) {
-  const type = raw.type === 'truefalse' ? 'truefalse' : raw.type === 'written' ? 'written' : 'mcq'
+  const type =
+    raw.type === 'truefalse' ? 'truefalse' : raw.type === 'written' || raw.type === 'code' ? 'written' : 'mcq'
   const prompt = raw.prompt || raw.question || raw.q || ''
   let options = raw.options || null
   let correct = raw.correct ?? raw.answer ?? null
@@ -125,7 +126,9 @@ function normaliseQuestion(raw, fallbackPoints = 1) {
       prompt,
       options: null,
       correct: null,
-      keywords: Array.isArray(raw.keywords) ? raw.keywords : extractKeywords(raw.expected || prompt, 6),
+      keywords: Array.isArray(raw.keywords)
+        ? raw.keywords
+        : extractKeywords(raw.expected || raw.solution || raw.prompt, 6),
       explanation: raw.explanation || '',
       points: raw.points || 2
     }
@@ -313,7 +316,8 @@ export async function seedDatabase({ force = false } = {}) {
 
       const questions = courseQuestions(course, dept, DEPARTMENTS)
       questions.forEach((question, questionIndex) => {
-        const missing = ['type', 'prompt', 'correct', 'points'].filter((field) => question[field] === undefined)
+        const required = question.type === 'written' ? ['type', 'prompt', 'points'] : ['type', 'prompt', 'correct', 'points']
+        const missing = required.filter((field) => question[field] === undefined)
         if (missing.length) {
           throw new Error(`Question ${questionIndex + 1} of "${course.title}" is missing: ${missing.join(', ')}`)
         }
