@@ -3,24 +3,26 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useAuth } from '../lib/store.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { Icon } from './ui.jsx'
+import InstallPrompt from './InstallPrompt.jsx'
 import { RouteBackdrop, Photo, Aurora } from './Backdrop.jsx'
 
 function Wordmark({ settings }) {
   return (
-    <Link to="/" className="group flex items-center gap-3" aria-label={settings.platformName}>
-      <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 text-gold-200 shadow-[0_10px_24px_-14px_rgba(8,19,38,0.9)] ring-1 ring-gold-400/40 transition group-hover:ring-gold-300/70">
-        <span className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_30%_20%,rgba(18,177,137,0.45),transparent_60%)]" />
-        <svg viewBox="0 0 24 24" className="relative h-6 w-6" fill="none" aria-hidden="true">
-          <path d="M12 3l8 4.5v9L12 21 4 16.5v-9L12 3z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M12 8l4 2.2v4.4L12 17l-4-2.4v-4.4L12 8z" fill="currentColor" opacity="0.92" />
-        </svg>
-      </span>
+    <Link to="/" className="group flex items-center gap-3" aria-label={`GLOBAL AI ACADEMY — ${settings.platformName}`}>
+      <img
+        src="/icons/icon-96.png"
+        alt=""
+        width="44"
+        height="44"
+        decoding="async"
+        className="h-11 w-11 rounded-full shadow-[0_10px_24px_-14px_rgba(8,19,38,0.9)] ring-1 ring-gold-400/40 transition group-hover:ring-gold-300/70"
+      />
       <span className="leading-tight">
         <span className="block font-display text-[15px] font-semibold tracking-tight text-ink-900 sm:text-[17px]">
-          {settings.platformName}
+          GLOBAL AI ACADEMY
         </span>
         <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-brand-700">
-          {settings.platformSubtitle}
+          {settings.platformName}
         </span>
       </span>
     </Link>
@@ -361,6 +363,7 @@ export default function Layout() {
               © {new Date().getFullYear()} {settings.platformName}. {t('footer.rights')}
             </span>
             <span className="flex items-center gap-3">
+              <InstallPrompt />
               <Link to="/verify" className="transition hover:text-brand-300">
                 {t('nav.verify')}
               </Link>
