@@ -130,7 +130,7 @@ router.get('/courses', (req, res) => {
   res.json({ courses: rows.map((row) => mapCourse(row, req.user?.id ?? null)), total: rows.length })
 })
 
-router.get('/courses/:slug', (req, res) => {
+export function courseDetail(req, res) {
   const row = get(
     `SELECT ${COURSE_FIELDS} FROM courses c JOIN departments d ON d.id = c.department_id WHERE c.slug = ?`,
     [req.params.slug]
@@ -189,9 +189,11 @@ router.get('/courses/:slug', (req, res) => {
       ? { code: certificate.code, issuedAt: certificate.issued_at, grade: certificate.grade, status: certificate.status }
       : null
   })
-})
+}
 
-router.get('/lessons/:id', (req, res) => {
+router.get('/courses/:slug', courseDetail)
+
+export function lessonDetail(req, res) {
   const lesson = get('SELECT * FROM lessons WHERE id = ? AND is_published = 1', [req.params.id])
   if (!lesson) return res.status(404).json({ error: 'lesson_not_found' })
   const course = get(
@@ -234,7 +236,9 @@ router.get('/lessons/:id', (req, res) => {
     nextLesson: index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : null,
     lessons: siblings
   })
-})
+}
+
+router.get('/lessons/:id', lessonDetail)
 
 router.get('/announcements', (req, res) => {
   const rows = all(
