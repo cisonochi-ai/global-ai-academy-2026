@@ -48,7 +48,7 @@ export default function Lesson() {
   const lesson = data.lesson
   const course = data.course
   const lessons = data.lessons ?? []
-  const progress = data.progress ?? { completed: 0, total: lessons.length, percent: 0 }
+  const progress = data.progress ?? { done: 0, total: lessons.length, percent: 0 }
   const isComplete = !!data.completed
 
   const toggleComplete = async () => {
@@ -91,13 +91,13 @@ export default function Lesson() {
         <span>/</span>
         <Link to={`/courses/${slug}`} className="hover:text-brand-700">{course.title}</Link>
         <span>/</span>
-        <span className="text-slate-700">{t('lesson.lessonNumber', { number: lesson.position })}</span>
+        <span className="text-slate-700">{t('lesson.lessonNumber', { position: lesson.position })}</span>
       </nav>
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_18rem]">
         <article className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="brand">{t('lesson.lessonNumber', { number: lesson.position })}</Badge>
+            <Badge tone="brand">{t('lesson.lessonNumber', { position: lesson.position })}</Badge>
             <Badge tone="slate">{t('course.minutes', { count: lesson.durationMin })}</Badge>
             {isComplete && <Badge tone="green">{t('lesson.completed')}</Badge>}
           </div>
@@ -180,7 +180,7 @@ export default function Lesson() {
             </div>
             <Progress value={progress.percent} className="mt-1.5" />
             <p className="mt-2 text-xs text-slate-500">
-              {t('dashboard.lessonsDone', { done: progress.completed, total: progress.total })}
+              {t('dashboard.lessonsDone', { done: progress.done ?? 0, total: progress.total ?? 0 })}
             </p>
           </div>
           <div className="card overflow-hidden">
