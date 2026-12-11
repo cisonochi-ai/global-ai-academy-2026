@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/store.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, SectionHeading, Stat, formatDate, levelTone, tierTone, useApi, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 export default function Dashboard() {
   const { t } = useI18n()
@@ -27,24 +29,36 @@ export default function Dashboard() {
 
   return (
     <div className="container-page py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">{t('dashboard.eyebrow')}</p>
-          <h1 className="mt-1 text-3xl font-extrabold">
-            {t('dashboard.hello', { name: firstName || t('dashboard.student') })}
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">{t('dashboard.lead')}</p>
+      <section className="relative overflow-hidden rounded-3xl border border-white/50 bg-ink-950 px-6 py-8 text-white shadow-xl shadow-ink-900/15 sm:px-9 sm:py-10">
+        <SmartImage
+          src={img('library', 1600)}
+          alt=""
+          className="absolute inset-0 h-full w-full"
+          imgClassName="h-full w-full object-cover opacity-35"
+          loading="eager"
+          seed={12}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/88 to-accent-900/55" />
+        <Aurora variant="mixed" className="opacity-60" />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-200">{t('dashboard.eyebrow')}</p>
+            <h1 className="mt-1.5 font-display text-3xl font-semibold text-white sm:text-4xl">
+              {t('dashboard.hello', { name: firstName || t('dashboard.student') })}
+            </h1>
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/70">{t('dashboard.lead')}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/ai-teacher" className="btn-primary">
+              <Icon name="brain" className="h-4 w-4" />
+              {t('dashboard.askTeacher')}
+            </Link>
+            <Link to="/courses" className="btn-outline border-white/25 bg-white/10 text-white hover:bg-white/20">
+              {t('home.browseCourses')}
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/ai-teacher" className="btn-primary">
-            <Icon name="brain" className="h-4 w-4" />
-            {t('dashboard.askTeacher')}
-          </Link>
-          <Link to="/courses" className="btn-outline">
-            {t('home.browseCourses')}
-          </Link>
-        </div>
-      </div>
+      </section>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label={t('dashboard.statCourses')} value={stats.enrolledCourses ?? 0} icon="book" />

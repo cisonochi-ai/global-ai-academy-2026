@@ -4,6 +4,8 @@ import { api } from '../lib/api.js'
 import { useI18n } from '../lib/i18n.jsx'
 import { useAuth } from '../lib/store.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, RichText, Spinner, useApi, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 export default function Lesson() {
   // Both routes declare the lesson as :id (courses/:slug/lessons/:id and
@@ -86,6 +88,28 @@ export default function Lesson() {
 
   return (
     <div className="container-page py-8">
+      <section className="relative mb-6 overflow-hidden rounded-3xl border border-white/50 bg-ink-950 px-5 py-6 text-white shadow-lg shadow-ink-900/10 sm:px-8">
+        <SmartImage
+          src={img('classroom', 1400)}
+          alt=""
+          className="absolute inset-0 h-full w-full"
+          imgClassName="h-full w-full object-cover opacity-30"
+          seed={16}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/88 to-ink-900/55" />
+        <Aurora variant="violet" className="opacity-50" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-200">
+              {t('lesson.lessonNumber', { position: lesson.position })}
+            </p>
+            <h1 className="mt-1 font-display text-xl font-semibold text-white sm:text-2xl">{course.title}</h1>
+          </div>
+          <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white/85 backdrop-blur">
+            {progress.done} / {progress.total}
+          </span>
+        </div>
+      </section>
       <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
         <Link to="/courses" className="hover:text-brand-700">{t('nav.courses')}</Link>
         <span>/</span>

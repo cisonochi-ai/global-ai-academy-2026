@@ -4,6 +4,8 @@ import { api } from '../lib/api.js'
 import { useI18n } from '../lib/i18n.jsx'
 import { useAuth } from '../lib/store.jsx'
 import { Badge, ErrorNote, Field, Icon, Loading, Modal, Progress, Spinner, formatDate, useApi, useDocumentTitle } from '../components/ui.jsx'
+import { Aurora, SmartImage } from '../components/Backdrop.jsx'
+import { img } from '../lib/visuals.js'
 
 function LessonEditor({ lesson, onClose, onSaved, t }) {
   const [form, setForm] = useState({
@@ -132,9 +134,23 @@ export default function Instructor() {
 
   return (
     <div className="container-page py-10">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">{t('instructor.eyebrow')}</p>
-      <h1 className="mt-1 text-3xl font-extrabold">{t('instructor.title')}</h1>
-      <p className="mt-1 text-sm text-slate-600">{t('instructor.lead')}</p>
+      <section className="relative overflow-hidden rounded-3xl border border-white/50 bg-ink-950 px-6 py-8 text-white shadow-xl shadow-ink-900/15 sm:px-9">
+        <SmartImage
+          src={img('teacher', 1600)}
+          alt=""
+          className="absolute inset-0 h-full w-full"
+          imgClassName="h-full w-full object-cover opacity-35"
+          loading="eager"
+          seed={14}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/88 to-brand-900/55" />
+        <Aurora variant="teal" className="opacity-60" />
+        <div className="relative">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-200">{t('instructor.eyebrow')}</p>
+          <h1 className="mt-1.5 font-display text-3xl font-semibold text-white sm:text-4xl">{t('instructor.title')}</h1>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/70">{t('instructor.lead')}</p>
+        </div>
+      </section>
 
       {loading ? (
         <div className="py-16"><Loading /></div>
