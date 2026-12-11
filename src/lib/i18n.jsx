@@ -3,6 +3,7 @@ import { extraEn, extraIt } from './i18n-extra.js'
 import { extraFr } from './i18n-fr.js'
 import { extraEs } from './i18n-es.js'
 import { extraPt } from './i18n-pt.js'
+import { communityStrings } from './i18n-community.js'
 
 const en = {
   'nav.home': 'Home',
@@ -1076,11 +1077,11 @@ const pt = {
 // modules add every string used by the academy, laboratory, studio, admin and
 // instructor screens, so no page falls back to raw keys.
 const DICTIONARIES = {
-  en: { ...en, ...extraEn },
-  it: { ...it, ...extraIt },
-  fr: { ...fr, ...extraFr },
-  es: { ...es, ...extraEs },
-  pt: { ...pt, ...extraPt }
+  en: { ...en, ...extraEn, ...communityStrings.en },
+  it: { ...it, ...extraIt, ...communityStrings.it },
+  fr: { ...fr, ...extraFr, ...communityStrings.fr },
+  es: { ...es, ...extraEs, ...communityStrings.es },
+  pt: { ...pt, ...extraPt, ...communityStrings.pt }
 }
 
 export const UI_LANGUAGES = [
