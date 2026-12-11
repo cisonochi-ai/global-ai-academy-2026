@@ -15,6 +15,7 @@ import Studio from './pages/Studio.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import { Certificates, CertificateView, Verify } from './pages/Certificates.jsx'
 import { Login, Register } from './pages/Auth.jsx'
+import { Community, CommunityEvent } from './pages/Community.jsx'
 import Profile from './pages/Profile.jsx'
 import Admin from './pages/Admin.jsx'
 import Instructor from './pages/Instructor.jsx'
@@ -88,6 +89,8 @@ export default function App() {
           />
           <Route path="verify" element={<Verify />} />
           <Route path="verify/:code" element={<Verify />} />
+          <Route path="community" element={<Community />} />
+          <Route path="community/:slug" element={<CommunityEvent />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route

@@ -8,6 +8,7 @@ import express from 'express'
 import { closeDb, initDb, nowIso, ROOT } from './db.js'
 import { seedDatabase } from './seed.js'
 import publicRouter from './routes/public.js'
+import communityRouter, { ensureCommunity } from './community.js'
 import studentRouter from './routes/student.js'
 import aiRouter from './routes/ai.js'
 import labsRouter from './routes/labs.js'
@@ -40,6 +41,7 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/public', publicRouter)
+app.use('/api', communityRouter)
 app.use('/api', studentRouter)
 app.use('/api/ai', aiRouter)
 app.use('/api/labs', labsRouter)
@@ -91,6 +93,10 @@ app.use((error, req, res, _next) => {
 async function start() {
   await initDb()
   const result = await seedDatabase()
+  const community = ensureCommunity()
+  if (community.seeded) {
+    console.log('[seed] community programme created:', community.events, 'gatherings')
+  }
   if (result.seeded) {
     console.log('[seed] academy curriculum created:', JSON.stringify({ departments: result.departments, courses: result.courses, lessons: result.lessons, questions: result.questions }))
     console.log('[seed] administrator account:', result.admin.email)
