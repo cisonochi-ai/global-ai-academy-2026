@@ -1,0 +1,1 @@
+# global-ai-academy-2026
