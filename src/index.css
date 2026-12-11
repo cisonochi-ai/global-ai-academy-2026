@@ -57,23 +57,28 @@
   .card {
     @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
   }
-  .btn {
+  .btn,
+  .btn-primary,
+  .btn-dark,
+  .btn-outline,
+  .btn-ghost,
+  .btn-danger {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    @apply bg-brand-600 text-white hover:bg-brand-700;
   }
   .btn-dark {
-    @apply btn bg-ink-900 text-white hover:bg-ink-800;
+    @apply bg-ink-900 text-white hover:bg-ink-800;
   }
   .btn-outline {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-400 hover:text-brand-700;
+    @apply border border-slate-300 bg-white text-slate-700 hover:border-brand-400 hover:text-brand-700;
   }
   .btn-ghost {
-    @apply btn text-slate-600 hover:bg-slate-100 hover:text-ink-900;
+    @apply text-slate-600 hover:bg-slate-100 hover:text-ink-900;
   }
   .btn-danger {
-    @apply btn bg-rose-600 text-white hover:bg-rose-700;
+    @apply bg-rose-600 text-white hover:bg-rose-700;
   }
   .input {
     @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
