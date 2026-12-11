@@ -193,7 +193,7 @@ export default function Exam() {
           <div className="mx-auto mt-5 max-w-sm">
             <Progress value={data.progress?.percent ?? 0} />
             <p className="mt-2 text-xs font-semibold text-slate-500">
-              {t('dashboard.lessonsDone', { done: data.progress?.completed ?? 0, total: data.progress?.total ?? 0 })}
+              {t('dashboard.lessonsDone', { done: data.progress?.done ?? 0, total: data.progress?.total ?? 0 })}
             </p>
           </div>
           <Link to={`/courses/${slug}`} className="btn-primary mt-6">{t('course.continueLearning')}</Link>
