@@ -78,9 +78,8 @@
 
 .launch-splash__tagline {
   margin: 0;
-  font-size: clamp(0.7rem, 2.8vw, 0.84rem);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: clamp(0.72rem, 2.9vw, 0.88rem);
+  letter-spacing: 0.14em;
   color: #a9822f;
 }
 
