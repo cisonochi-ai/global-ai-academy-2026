@@ -30,13 +30,19 @@ import {
   nextLessonFor,
   publicQuestions
 } from '../learning.js'
-import { mapCourse } from './public.js'
+import { mapCourse, courseDetail, lessonDetail } from './public.js'
 
 const router = Router()
 
 const AVATAR_COLORS = ['#14b88a', '#0ea5e9', '#6366f1', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444', '#10b981']
 
 router.use(attachUser)
+
+// Course and lesson detail are served under /api as well as /api/public, so a
+// signed-in student gets their own enrolment, progress and certificate data
+// (attachUser above fills req.user).
+router.get('/courses/:slug', courseDetail)
+router.get('/lessons/:id', lessonDetail)
 
 function pickAvatar(seed) {
   let total = 0
