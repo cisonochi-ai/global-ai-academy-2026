@@ -94,7 +94,7 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                         <span>
                           {t('dashboard.lessonsDone', {
-                            done: item.progress?.completed ?? 0,
+                            done: item.progress?.done ?? 0,
                             total: item.progress?.total ?? 0
                           })}
                         </span>
