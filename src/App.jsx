@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import LaunchSplash from './components/LaunchSplash.jsx'
 import { Loading } from './components/ui.jsx'
 import { useAuth } from './lib/store.jsx'
 import Home from './pages/Home.jsx'
@@ -41,6 +42,7 @@ function RequireAuth({ children, roles }) {
 export default function App() {
   return (
     <>
+      <LaunchSplash />
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>

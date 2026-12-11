@@ -276,7 +276,7 @@ export function useApi(path, { skip = false } = {}) {
 
 export function useDocumentTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · Global Digital School` : 'Global Digital School — AI Technology & Professional Academy'
+    document.title = title ? `${title} · GLOBAL AI ACADEMY` : 'GLOBAL AI ACADEMY — Learn • Grow • Achieve'
   }, [title])
 }
 

@@ -17,3 +17,11 @@ createRoot(document.getElementById('root')).render(
     </I18nProvider>
   </StrictMode>
 )
+
+// Installable app: cache the shell so the installed application opens instantly.
+// API traffic is excluded inside the worker, so accounts and AI sessions stay live.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {})
+  })
+}
