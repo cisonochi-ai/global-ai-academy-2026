@@ -22,7 +22,7 @@ export const PHOTOS = {
   collaboration: 'photo-1522071820081-009f0129c71c',
   classroom: 'photo-1509062522246-3755977927d7',
   lecture: 'photo-1524178232363-1fb2b075b655',
-  graduation: 'conference',
+  graduation: 'photo-1540575467063-178a50c2df87',
   workshop: 'photo-1522202176988-66273c2fd55f',
   conference: 'photo-1540575467063-178a50c2df87',
   mentor: 'photo-1531482615713-2afd69097998',
