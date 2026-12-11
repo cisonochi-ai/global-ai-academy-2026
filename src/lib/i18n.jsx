@@ -1,4 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { extraEn, extraIt } from './i18n-extra.js'
+import { extraFr } from './i18n-fr.js'
+import { extraEs } from './i18n-es.js'
+import { extraPt } from './i18n-pt.js'
 
 const en = {
   'nav.home': 'Home',
@@ -1068,7 +1072,16 @@ const pt = {
   'error.complete_all_lessons': 'Conclua todas as lições antes do exame.'
 }
 
-const DICTIONARIES = { en, it, fr, es, pt }
+// The base dictionaries cover the core navigation and early pages; the extra
+// modules add every string used by the academy, laboratory, studio, admin and
+// instructor screens, so no page falls back to raw keys.
+const DICTIONARIES = {
+  en: { ...en, ...extraEn },
+  it: { ...it, ...extraIt },
+  fr: { ...fr, ...extraFr },
+  es: { ...es, ...extraEs },
+  pt: { ...pt, ...extraPt }
+}
 
 export const UI_LANGUAGES = [
   { code: 'en', label: 'English' },
