@@ -53,20 +53,20 @@ fi
 # --- Application icons -------------------------------------------------------
 # "any" icons keep the circular silhouette on a transparent background.
 for size in 48 72 96 128 144 152 167 180 192 256 384 512 1024; do
-  convert "$MASTER" -resize "${size}x${size}" -strip "$ICONS/icon-$size.png"
+  convert "$MASTER" -resize "${size}x${size}" -depth 8 -strip "$ICONS/icon-$size.png"
 done
 
 # Maskable / adaptive icons need a full-bleed opaque plate with safe padding.
 for size in 192 512; do
   convert -size "${size}x${size}" xc:"$NAVY" \
     \( "$MASTER" -resize "$((size * 78 / 100))x$((size * 78 / 100))" \) \
-    -gravity center -composite -strip "$ICONS/maskable-$size.png"
+    -gravity center -composite -depth 8 -strip "$ICONS/maskable-$size.png"
 done
 
 # iOS home-screen icon (opaque, no alpha) and browser favicons.
-convert -size 180x180 xc:"$NAVY" \( "$MASTER" -resize 152x152 \) -gravity center -composite -strip "$ICONS/apple-touch-icon.png"
+convert -size 180x180 xc:"$NAVY" \( "$MASTER" -resize 152x152 \) -gravity center -composite -depth 8 -strip "$ICONS/apple-touch-icon.png"
 for size in 16 32 48; do
-  convert "$MASTER" -resize "${size}x${size}" -strip "/tmp/gaa-fav-$size.png"
+  convert "$MASTER" -resize "${size}x${size}" -depth 8 -strip "/tmp/gaa-fav-$size.png"
 done
 convert /tmp/gaa-fav-16.png /tmp/gaa-fav-32.png /tmp/gaa-fav-48.png "$ICONS/favicon.ico"
 cp /tmp/gaa-fav-32.png "$ICONS/favicon-32.png"
@@ -102,7 +102,7 @@ splash() {
     -annotate "+0+${tag_y}" "Learn • Grow • Achieve" \
     -font "$SANS" -pointsize $((w * 22 / 1000)) -kerning 6 -fill "$GOLD_LIGHT" -gravity south \
     -annotate "+0+$((h * 6 / 100))" "GLOBAL DIGITAL SCHOOL" \
-    -strip "$out"
+    -depth 8 -strip "$out"
 }
 
 # Common iOS launch sizes (portrait) — iPhone and iPad.

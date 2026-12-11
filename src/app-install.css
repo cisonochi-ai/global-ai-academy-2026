@@ -1,0 +1,153 @@
+/* GLOBAL AI ACADEMY — installed-app experience
+ * Launch splash (white field, deep-blue band, gold details) and mobile polish
+ * for standalone mode on phones and tablets.
+ */
+
+/* ---------- Launch splash ---------- */
+.launch-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background: radial-gradient(120% 80% at 50% 0%, #ffffff 0%, #f6f8fc 46%, #e9eff8 100%);
+  transition: opacity 0.48s ease, visibility 0.48s ease;
+}
+
+.launch-splash::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  background: linear-gradient(180deg, #10294a 0%, #0a1b33 46%, #061020 100%);
+}
+
+.launch-splash::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34%;
+  height: 3px;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(217, 178, 95, 0), #d9b25f 50%, rgba(217, 178, 95, 0));
+}
+
+.launch-splash--hiding {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.launch-splash__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: splash-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.launch-splash__logo {
+  width: clamp(96px, 26vw, 144px);
+  height: auto;
+  border-radius: 999px;
+  filter: drop-shadow(0 20px 38px rgba(10, 27, 51, 0.26));
+}
+
+.launch-splash__name {
+  margin: 22px 0 0;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.02rem, 4.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #0a1b33;
+}
+
+.launch-splash__rule {
+  width: 64px;
+  height: 3px;
+  margin: 14px 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0d69b, #d9b25f);
+}
+
+.launch-splash__tagline {
+  margin: 0;
+  font-size: clamp(0.7rem, 2.8vw, 0.84rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a9822f;
+}
+
+.launch-splash__foot {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+  z-index: 2;
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(240, 214, 155, 0.7);
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4vh);
+  }
+}
+
+.launch-splash__inner {
+  transform: translateY(-4vh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-splash__inner {
+    animation: none;
+  }
+}
+
+/* ---------- Mobile / tablet polish ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+a,
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Installed app draws under the status bar: keep the shell clear of notches. */
+@supports (padding: env(safe-area-inset-top)) {
+  body > #root > div > header,
+  header.site-header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  body > #root > div > footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* iOS zooms any field below 16px, which breaks the standalone layout. */
+@media (max-width: 640px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

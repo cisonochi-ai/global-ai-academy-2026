@@ -59,7 +59,13 @@ if (fs.existsSync(DIST)) {
     express.static(DIST, {
       index: false,
       setHeaders: (res, filePath) => {
-        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+        if (filePath.endsWith('.webmanifest')) {
+          res.setHeader('Content-Type', 'application/manifest+json')
+          res.setHeader('Cache-Control', 'no-cache')
+        } else if (filePath.endsWith('sw.js')) {
+          // The worker must always be revalidated so updates roll out promptly.
+          res.setHeader('Cache-Control', 'no-cache')
+        } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
         } else {
           res.setHeader('Cache-Control', 'no-cache')
