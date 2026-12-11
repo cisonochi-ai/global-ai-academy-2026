@@ -7,6 +7,7 @@ import { Aurora, SmartImage } from '../components/Backdrop.jsx'
 import { img } from '../lib/visuals.js'
 
 function AuthShell({ title, subtitle, children, footer }) {
+  const { t } = useI18n()
   const { settings } = useAuth()
   return (
     <div className="container-page py-10 lg:py-16">
