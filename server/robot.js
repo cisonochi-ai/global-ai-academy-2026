@@ -90,7 +90,12 @@ export function simulationFor(subject) {
 const OP_NAMES = { '+': 'addition', '-': 'subtraction', '*': 'multiplication', '/': 'division' }
 
 function tokenizeExpression(input) {
-  const text = String(input).replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '')
+  const text = String(input)
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/[xX·∙]/g, '*')
+    .replace(/−/g, '-')
+    .replace(/,/g, '')
   const tokens = []
   let index = 0
   while (index < text.length) {
@@ -195,7 +200,7 @@ function evaluateTokens(tokens) {
   return { value: left.value, steps }
 }
 
-const EXPRESSION_PATTERN = /(-?\d+(?:\.\d+)?(?:\s*[+\-*/×÷]\s*\(?\s*-?\d+(?:\.\d+)?\s*\)?)+)/
+const EXPRESSION_PATTERN = /(-?\d+(?:\.\d+)?(?:\s*[+\-*/×÷xX·∙−]\s*\(?\s*-?\d+(?:\.\d+)?\s*\)?)+)/
 
 export function extractExpression(text) {
   if (!text) return null
