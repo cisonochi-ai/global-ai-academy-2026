@@ -4,6 +4,7 @@ import { api } from '../lib/api.js'
 import { useAuth } from '../lib/store.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, Spinner, levelTone, tierTone, useApi, useDocumentTitle } from '../components/ui.jsx'
+import RobotTeacher from '../components/RobotTeacher.jsx'
 
 export default function Course() {
   const { slug } = useParams()
@@ -202,6 +203,15 @@ export default function Course() {
           )}
         </aside>
       </div>
+
+      {/* Every course has its own robot teacher. */}
+      <RobotTeacher
+        courseSlug={slug}
+        courseTitle={course.title}
+        departmentTitle={course.departmentTitle || course.department_title}
+        departmentSlug={course.departmentSlug || course.department_slug}
+        summary={course.summary}
+      />
     </div>
   )
 }

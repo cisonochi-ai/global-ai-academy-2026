@@ -6,6 +6,7 @@ import { useAuth } from '../lib/store.jsx'
 import { Badge, ErrorNote, Icon, Loading, Progress, RichText, Spinner, useApi, useDocumentTitle } from '../components/ui.jsx'
 import { Aurora, SmartImage } from '../components/Backdrop.jsx'
 import { img } from '../lib/visuals.js'
+import RobotTeacher from '../components/RobotTeacher.jsx'
 
 export default function Lesson() {
   // Both routes declare the lesson as :id (courses/:slug/lessons/:id and
@@ -237,6 +238,17 @@ export default function Lesson() {
           </Link>
         </aside>
       </div>
+
+      {/* The student's own robot teacher for this lesson's course. */}
+      <RobotTeacher
+        courseSlug={slug || course.slug}
+        lessonId={lesson.id}
+        courseTitle={course.title}
+        lessonTitle={lesson.title}
+        departmentTitle={course.departmentTitle || course.department_title}
+        departmentSlug={course.departmentSlug || course.department_slug}
+        summary={course.summary}
+      />
     </div>
   )
 }
