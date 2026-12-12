@@ -11,6 +11,7 @@ import publicRouter from './routes/public.js'
 import communityRouter, { ensureCommunity } from './community.js'
 import studentRouter from './routes/student.js'
 import aiRouter from './routes/ai.js'
+import robotRouter from './routes/robot.js'
 import labsRouter from './routes/labs.js'
 import studioRouter from './routes/studio.js'
 import { adminRouter, instructorRouter } from './routes/admin.js'
@@ -44,6 +45,7 @@ app.use('/api/public', publicRouter)
 app.use('/api', communityRouter)
 app.use('/api', studentRouter)
 app.use('/api/ai', aiRouter)
+app.use('/api/robot', robotRouter)
 app.use('/api/labs', labsRouter)
 app.use('/api/studio', studioRouter)
 app.use('/api/admin', adminRouter)

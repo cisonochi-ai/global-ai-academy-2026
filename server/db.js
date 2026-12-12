@@ -198,6 +198,26 @@ const SCHEMA = [
     meta TEXT,
     created_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS robot_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    course_id INTEGER,
+    lesson_id INTEGER,
+    level TEXT,
+    language TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS robot_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id INTEGER NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    source TEXT,
+    demo TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_robot_messages ON robot_messages (session_id)`,
   `CREATE INDEX IF NOT EXISTS idx_courses_dept ON courses (department_id)`,
   `CREATE INDEX IF NOT EXISTS idx_lessons_course ON lessons (course_id, position)`,
   `CREATE INDEX IF NOT EXISTS idx_progress_user ON lesson_progress (user_id, course_id)`,
