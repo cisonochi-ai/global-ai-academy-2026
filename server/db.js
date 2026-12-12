@@ -18,8 +18,28 @@ const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data')
 const DB_FILE = path.join(DATA_DIR, 'academy.db')
 
 let db = null
+let sqlJs = null
 let saveTimer = null
 let dirty = false
+let writeListener = null
+
+/**
+ * The durable storage engine subscribes here so every mutation is captured
+ * for mirroring and snapshotting without changing a single route. Keeping it a
+ * listener (instead of an import) avoids a circular module dependency.
+ */
+export function setWriteListener(fn) {
+  writeListener = typeof fn === 'function' ? fn : null
+}
+
+function notifyWrite() {
+  if (!writeListener) return
+  try {
+    writeListener()
+  } catch (error) {
+    console.error('[db] write listener failed:', error.message)
+  }
+}
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -217,6 +237,43 @@ const SCHEMA = [
     demo TEXT,
     created_at TEXT NOT NULL
   )`,
+  // --- durable storage (see server/storage) ---------------------------------
+  `CREATE TABLE IF NOT EXISTS files (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    course_id INTEGER,
+    lesson_id INTEGER,
+    kind TEXT NOT NULL DEFAULT 'material',
+    title TEXT NOT NULL,
+    filename TEXT NOT NULL,
+    content_type TEXT NOT NULL,
+    size INTEGER NOT NULL DEFAULT 0,
+    storage TEXT NOT NULL DEFAULT 'local',
+    object_path TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS assignment_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    course_id INTEGER NOT NULL,
+    lesson_id INTEGER,
+    title TEXT NOT NULL,
+    notes TEXT,
+    file_id INTEGER,
+    status TEXT NOT NULL DEFAULT 'submitted',
+    score REAL,
+    feedback TEXT,
+    reviewed_by INTEGER,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS _mirror_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tbl TEXT NOT NULL,
+    op TEXT NOT NULL,
+    rid INTEGER,
+    at TEXT NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS idx_robot_messages ON robot_messages (session_id)`,
   `CREATE INDEX IF NOT EXISTS idx_courses_dept ON courses (department_id)`,
   `CREATE INDEX IF NOT EXISTS idx_lessons_course ON lessons (course_id, position)`,
@@ -224,7 +281,10 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_attempts_user ON exam_attempts (user_id, exam_id)`,
   `CREATE INDEX IF NOT EXISTS idx_questions_exam ON exam_questions (exam_id, position)`,
   `CREATE INDEX IF NOT EXISTS idx_certificates_user ON certificates (user_id)`,
-  `CREATE INDEX IF NOT EXISTS idx_messages_conv ON ai_messages (conversation_id)`
+  `CREATE INDEX IF NOT EXISTS idx_messages_conv ON ai_messages (conversation_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_files_course ON files (course_id, kind)`,
+  `CREATE INDEX IF NOT EXISTS idx_files_user ON files (user_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_submissions_user ON assignment_submissions (user_id, course_id)`
 ]
 
 export function nowIso() {
@@ -235,6 +295,7 @@ export async function initDb() {
   if (db) return db
   const wasmPath = path.join(ROOT, 'node_modules', 'sql.js', 'dist', 'sql-wasm.wasm')
   const SQL = await initSqlJs({ locateFile: () => wasmPath })
+  sqlJs = SQL
   fs.mkdirSync(DATA_DIR, { recursive: true })
   if (fs.existsSync(DB_FILE)) {
     db = new SQL.Database(new Uint8Array(fs.readFileSync(DB_FILE)))
@@ -290,6 +351,7 @@ export function run(sql, params = []) {
   const idRow = db.exec('SELECT last_insert_rowid() AS id')
   const lastInsertRowid = idRow.length ? Number(idRow[0].values[0][0]) : null
   schedulePersist()
+  notifyWrite()
   return { changes, lastInsertRowid }
 }
 
@@ -355,6 +417,39 @@ export function parseJson(value, fallback) {
 
 export function dbPath() {
   return DB_FILE
+}
+
+/** Raw bytes of the live database, used for durable snapshots. */
+export function exportDbBytes() {
+  if (!db) throw new Error('database_not_initialised')
+  return Buffer.from(db.export())
+}
+
+/**
+ * Replace the live database with the bytes of a stored snapshot. The schema is
+ * re-applied afterwards so a snapshot taken by an older release gains any new
+ * tables instead of failing on them.
+ */
+export function importDbBytes(buffer) {
+  if (!sqlJs) throw new Error('database_not_initialised')
+  if (!buffer || buffer.length < 100) throw new Error('snapshot_empty')
+  const next = new sqlJs.Database(new Uint8Array(buffer))
+  for (const statement of SCHEMA) next.run(statement)
+  const previous = db
+  db = next
+  try {
+    previous?.close()
+  } catch {
+    /* the previous handle is no longer needed */
+  }
+  persistNow()
+  return db
+}
+
+/** True when the academy has no accounts yet — i.e. nothing to lose on boot. */
+export function isFreshDb() {
+  const row = get('SELECT COUNT(*) AS c FROM users')
+  return Number(row?.c || 0) === 0
 }
 
 export function closeDb() {
