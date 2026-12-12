@@ -68,8 +68,10 @@ async function boot() {
   const deadline = Date.now() + 90_000
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`${base}/api/courses`)
-      if (res.ok) return log
+      // Any HTTP response means the listener is up; API routes may be
+      // auth-protected, so the root document is the readiness signal.
+      const res = await fetch(`${base}/`)
+      if (res.status > 0 && res.status < 500) return log
     } catch {
       /* server still starting or seeding */
     }
@@ -216,8 +218,15 @@ try {
   const guard = await req('/api/robot/ask', { method: 'POST', body: { courseSlug: course.slug, message: '   ' } })
   ok('empty question rejected, not faked', guard.status >= 400 && guard.status < 500, `status ${guard.status}`)
 
-  const anon = await req('/api/robot/context?courseSlug=' + encodeURIComponent(course.slug))
-  ok('context stays readable after sign-out risk is not simulated here', anon.status === 200 || anon.status === 401)
+  // Robot endpoints must never answer an unauthenticated caller.
+  const signedIn = cookie
+  cookie = ''
+  const anon = await req('/api/robot/ask', {
+    method: 'POST',
+    body: { courseSlug: course.slug, message: 'Explain this lesson.' }
+  })
+  cookie = signedIn
+  ok('robot refuses anonymous requests', anon.status === 401 || anon.status === 403, `status ${anon.status}`)
 
   console.log(`\n${passed.length} passed, ${failures.length} failed`)
   if (failures.length) {
