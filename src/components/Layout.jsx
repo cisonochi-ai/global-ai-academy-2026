@@ -106,7 +106,8 @@ export default function Layout() {
     { to: '/ai-teacher', label: t('nav.ai') },
     { to: '/labs', label: t('nav.labs') },
     { to: '/studio', label: t('nav.studio') },
-    { to: '/community', label: t('nav.community') }
+    { to: '/community', label: t('nav.community') },
+    { to: '/files', label: t('nav.files') }
   ]
 
   const role = user?.role
