@@ -319,7 +319,14 @@ async function restoreSnapshot() {
 /* ------------------------------------------------------------------- flushing */
 
 export async function flushNow(reason = 'manual') {
-  if (!supabaseConfigured() && !mirrorConfigured()) return { skipped: 'storage_not_configured' }
+  if (!supabaseConfigured() && !mirrorConfigured()) {
+    // Local-only mode: the SQLite file is still the durable store on this
+    // server, so record a truthful save time instead of reporting nothing.
+    state.queue = queueDepth()
+    state.lastFlushAt = new Date().toISOString()
+    state.lastFlushReason = reason
+    return { skipped: 'storage_not_configured', local: true }
+  }
   if (flushPromise) {
     needsFlush = true
     return flushPromise
