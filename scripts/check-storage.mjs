@@ -182,6 +182,10 @@ try {
   const aCookie = studentA.cookie || (await login(studentAEmail, studentPassword)).cookie
   const bCookie = studentB.cookie || (await login(studentBEmail, studentPassword)).cookie
 
+  const courseSlug = courses.body?.courses?.[0]?.slug
+  const enrol = await call(`/api/courses/${courseSlug}/enroll`, { method: 'POST', cookie: aCookie, body: {} })
+  check('student can enrol in the course', enrol.status < 400, `got ${enrol.status}`)
+
   const studentLibrary = await call('/api/storage/files', { cookie: aCookie })
   check('students see published course materials', (studentLibrary.body?.files || []).some((file) => file.id === materialFile?.id))
 
