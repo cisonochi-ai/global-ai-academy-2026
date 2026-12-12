@@ -15,6 +15,8 @@ import robotRouter from './routes/robot.js'
 import labsRouter from './routes/labs.js'
 import studioRouter from './routes/studio.js'
 import { adminRouter, instructorRouter } from './routes/admin.js'
+import storageRouter from './routes/storage.js'
+import { initStorage, afterSeed, shutdownStorage } from './storage/engine.js'
 
 const app = express()
 const PORT = Number(process.env.PORT) || 3000
@@ -50,6 +52,7 @@ app.use('/api/labs', labsRouter)
 app.use('/api/studio', studioRouter)
 app.use('/api/admin', adminRouter)
 app.use('/api/instructor', instructorRouter)
+app.use('/api/storage', storageRouter)
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'not_found' })
@@ -100,7 +103,14 @@ app.use((error, req, res, _next) => {
 
 async function start() {
   await initDb()
+  const storage = await initStorage()
+  if (storage.durable) {
+    console.log('[storage] durable mode:', storage.mode, storage.hydrated?.source ? `(restored from ${storage.hydrated.source})` : '')
+  } else {
+    console.log('[storage] local only — connect Supabase to make academy data permanent (see README)')
+  }
   const result = await seedDatabase()
+  if (result.seeded) await afterSeed().catch((error) => console.error('[storage] post-seed save failed:', error.message))
   const community = ensureCommunity()
   if (community.seeded) {
     console.log('[seed] community programme created:', community.events, 'gatherings')
@@ -117,14 +127,16 @@ async function start() {
 
   const shutdown = (signal) => {
     console.log(`[server] ${signal} received, shutting down`)
-    server.close(() => {
+    server.close(async () => {
+      await shutdownStorage().catch(() => {})
       closeDb()
       process.exit(0)
     })
-    setTimeout(() => {
+    setTimeout(async () => {
+      await shutdownStorage().catch(() => {})
       closeDb()
       process.exit(0)
-    }, 5000).unref()
+    }, 6000).unref()
   }
   process.on('SIGTERM', () => shutdown('SIGTERM'))
   process.on('SIGINT', () => shutdown('SIGINT'))
