@@ -19,6 +19,7 @@ import { Login, Register } from './pages/Auth.jsx'
 import { Community, CommunityEvent } from './pages/Community.jsx'
 import Profile from './pages/Profile.jsx'
 import Admin from './pages/Admin.jsx'
+import Files from './pages/Files.jsx'
 import Instructor from './pages/Instructor.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -91,6 +92,14 @@ export default function App() {
           />
           <Route path="verify" element={<Verify />} />
           <Route path="verify/:code" element={<Verify />} />
+          <Route
+            path="files"
+            element={
+              <RequireAuth>
+                <Files />
+              </RequireAuth>
+            }
+          />
           <Route path="community" element={<Community />} />
           <Route path="community/:slug" element={<CommunityEvent />} />
           <Route path="login" element={<Login />} />
